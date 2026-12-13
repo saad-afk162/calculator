@@ -4,3 +4,6 @@ __pycache__/
 keep-demo.log
 .venv/
 .pytest_cache/
+/coursework/
+/SCCM4910_Coursework_Student_Pack.zip
+.Rhistory

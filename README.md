@@ -48,3 +48,21 @@ echo $?
 
 The existing ./run.sh command can still be used
 to run the calculator.
+
+## Coursework extension 
+I am extending my calculator to process any calculations from CSV files
+
+## Acceptance Criteria 
+The calculator must be able to successfully perform addition, subtraction, multiplication and division.
+The calculator must accept positive numbers, negative numbers, decimals and zero when valid.
+Any unsupported operations and invalid numbers should be handled without the calculator crashing.
+Division by 0 must return a valid error.
+Unnecessary whitespace around inputs should be removed.
+THe calculator must continue processing calculations even after finding an invalid calculation.
+The calculator must remain functional.
+
+## Reused material
+The original calculator.py and test_calculator.py files have been reused.
+Any current shell scripts and GitHub Actions workflows will be adapted to meet the requirements of the coursework.
+The supplied coursework scaffold, including batch_calculator.py, batch_runner.py and the data folder has been taken from the student pack.
+The EVIDENCE.md template will be used to record development, testing and verification evidence..
