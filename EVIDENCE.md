@@ -26,13 +26,55 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: R1 and R5 — test_batch_calculator.py::test_batch_addition
+
+- Expected result and actual failure: 
+Expected Result: ("OK", 9, "")
+
+Actual Result: NotImplementedError
+
+- Before/fix commits: 
+Before: ff8faeaeab09c9d5c4c221065e1bd46c68b5b7a4
+After: bdb4cc87b4ae987605241e73436c0a690f52eb5c
+
+- Failing/passing local runs: 
+Command: Python3 -m pytest -v
+
+Before: 1 Failed 6 Passed
+Evidence: evidence/local-before.txt
+
+After: 0 Failed 7 Passed
+Evidence: evidence/local-after.txt
+
+- Failing/passing CI runs: 
+Failing CI run #16:
+https://github.com/saad-afk162/calculator/actions/runs/49049670801
+
+Commit: ff8faeaeab09c9d5c4c221065e1bd46c68b5b7a4
+Evidence:
+evidence/05-ci-failure.png
+evidence/06-failure-log.png
+evidence/ci-before.txt
+
+Passing CI run #17:
+https://github.com/saad-afk162/calculator/actions/runs/49070267181
+
+Commit: bdb4cc87b4ae987605241e73436c0a690f52eb5c
+Evidence:
+evidence/12-ci-success.png
+evidence/13-ci-success-log.png
+evidence/ci-after.txt
+
+- CI diagnosis: 
+The CI workflow was triggered when the changes were pushed to the coursework branch. The tests job was done on a GitHub Linux runner. At first the run tests step failed because
+of the NotImplementedError as i had not completed the batch calculation which led to 1 failed test and 6 passed tests. After i implemented the missing function, the CI workflow was 
+triggered again and the 7 tests passed which proved that the first test failure had been resolved.
+
+- Cause and implementation fix:
+The process_calculation was incomplete which led to a NotImplementedError which meant the addition test failed. To fix this issue, i removed unnecessary white space, the function 
+was made to validate the operations and convert the operations into numerical values. Error handling was also implemented to manage unsupported operations, invalid numbers and
+division by zero. After this the function called the arithmetic function and returned the correct result. After the changes were made, all 7 tests passed which meant the 
+original issue had been solved.
 
 ## 3. Repeatable checks and local hook
 
@@ -82,7 +124,31 @@ The addition test failed as the function for the calculation was not complete.
 The exit status of "1" prevented the commit.
 The unchanged commit hash confirms that no new commits were made.
 
-- Permitted commit after the fix: [short transcript and resulting hash]
+- Permitted commit after the fix:
+### Permitted commit after the fix
+
+```
+$ git commit -m "Implement batch calculation and pass quality gate"
+
+7 passed in 0.07s
+QUALITY GATE PASSED
+[coursework bdb4cc8] Implement batch calculation and pass quality gate
+
+$ echo $?
+0
+
+$ git rev-parse HEAD
+bdb4cc87b4ae987605241e73436c0a690f52eb5c
+```
+
+Evidence screenshots:
+- evidence/10-hook-passed-commit.png
+- evidence/11-hook-success-result.png
+
+The pre-committed hook allowed the commit as all 7 tests passed one the calculation function was fixed.
+The quality checks were successful as shown by the exit status of 0. 
+The new commit hash meant that Git created a new commi, which differs from the last blocked attempt where the hash stayed the same.
+
 - Hook limitations and independent CI checks: [your explanation]
 
 The hook may use the same failure case as section 2 or another case. A blocked
@@ -90,10 +156,24 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Native normal/mixed runs: 
+  - Normal Command: python3 batch_runner.py data/normal.csv results.csv
+  - Mixed Command: python3 batch_runner.py data/mixed.csv mixed-results.csv
+  - Normal Output: evidence/normal-results.csv
+  - Mixed Output: evidence/mixed-results.csv
+  - Mixed summary: evidence/mixed-summary.txt 
+  - Mixed diagnostics: evidence/mixed-errors.txt
+  - Screenshots:
+    evidence/15-normal-batch.png
+    evidence/16-mixed-batch-results.png
+    evidence/17-mixed-batch-diagnostics.png
+
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
+- Mixed-run interpretation: 
+8 records had been processed with 4 failing and 4 succeeding. Record 2 failed as it tried to divide by 0 for which the calculator correctly returned DIVISION_BY_ZERO. Record 3 
+succeeded by returning 20.0. Records 6 and 7 also succeeded. This demonstrates that invalid calculations do not interrupt the remaining batch processing and 
+all three expected error codes were correctly reported.
 - Python version and Docker environment: [what you used]
 
 ## 5. Container checks in CI during development
