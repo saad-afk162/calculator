@@ -7,3 +7,6 @@ evidence
 coursework
 *.zip
 *.log
+container-output/
+results.csv
+mixed-results.csv
