@@ -147,3 +147,17 @@ The container uses Python 3.12 and was tested using Podman 4.9.3 through Docker 
 The input directory is read only and the output files are saved in the container output directory. The output files remain accessible after the container is removed.
 
 The normal batch produced 6 successful calculations. The mixed batch produced 4 successful calculations and 4 expected errors. Both container outputs matched the native outputs.
+
+## Container smoke check
+
+Build the image used for the smoke check:
+
+docker build -t calculator:ci .
+
+Run the smoke-check script:
+
+bash ./smoke_check.sh
+
+The smoke check runs a small batch inside the container and compares the generated CSV with the expected results.
+
+GitHub Actions runs the tests, builds the container image and runs the smoke check in the same job.

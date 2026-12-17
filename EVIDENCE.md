@@ -236,10 +236,43 @@ Operating system: Ubuntu 24.04 Linux (amd64)
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run:
+Commit hash: 46e8975b95747c45a8330083c3999a56ed2d5448
+Branch: coursework-smoke
+Workflow: Calculator CI #28
+Trigger: Push
+Job: tests
+CI status: Success
+CI URL:
+https://github.com/saad-afk162/calculator/actions/runs/49972456095/job/154033764950
+
+Evidence files:
+evidence/29-ci-smoke-success.png
+evidence/30-ci-smoke-steps.png
+evidence/31-ci-smoke-log.png
+evidence/ci-smoke-log.txt
+
+- Test gate, image build and smoke-test outcomes:
+Test gate: All 19 tests passed.
+Image build: Successful.
+Image tag: calculator:ci
+Smoke test: 4 records processed, 4 succeeded, 0 failed.
+The actual output matched the expected output.
+
+- Smoke fixture and expected-output check:
+Script: smoke_check.sh
+Input: data/smoke.csv
+Expected output: data/smoke-expected.csv
+Actual output: container-output/smoke-results.csv
+The diff command compares the actual and expected CSV files.
+
+Local evidence:
+evidence/27-local-smoke-test.png
+evidence/28-smoke-script-passed.png
+
+- Failure handling:
+Any failed tests would prevent the container build from running. Any incorrect or missing CSV output causes the DIFF command to fail. set -e stops the smoke check script
+when a command fails which causes CI to fail.
 
 ## 6. Reproduction notes
 
