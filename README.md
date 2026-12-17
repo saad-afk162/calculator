@@ -161,3 +161,4 @@ bash ./smoke_check.sh
 The smoke check runs a small batch inside the container and compares the generated CSV with the expected results.
 
 GitHub Actions runs the tests, builds the container image and runs the smoke check in the same job.
+
