@@ -19,7 +19,13 @@ submit the final CI run as a separate PDF or screenshot.
 - Starting commit: b9c3648a3ae4f794f3222fdc813cbbd3d909a6db
 - Reused lab files, tests and examples: Record calculator.py, test_calculator.py and any other lab files being reused.
 - Feature branch and PR: Coursework
-- Self-review: Unchanged for now.
+Target branch: main
+Pull request: https://github.com/saad-afk162/calculator/pull/8
+Title: Extend calculator with CSV batch processing
+Evidence: evidence/18-pull-request.png
+- Self-review: 
+I reviewed the changed files using GitHub's files changed tab. In there i had checked the batch calculator implementation, additional tests, CI workflow, pre commit hook and 
+documentation which confirmed all 19 tests had passed. There was no issues identified during the self review. Evidence: evidence/19-pull-request-review.
 
 ## 2. Test failure, diagnosis and fix
 
