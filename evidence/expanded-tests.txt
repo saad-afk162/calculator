@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/iqbals6/h-drive/calculator
+collecting ... collected 19 items
+
+test_batch_calculator.py::test_batch_addition PASSED                     [  5%]
+test_batch_calculator.py::test_batch_subtraction PASSED                  [ 10%]
+test_batch_calculator.py::test_division_by_zero PASSED                   [ 15%]
+test_batch_calculator.py::test_negative_numbers PASSED                   [ 21%]
+test_batch_calculator.py::test_decimal_numbers PASSED                    [ 26%]
+test_batch_calculator.py::test_whitespace PASSED                         [ 31%]
+test_batch_calculator.py::test_unknown_operation PASSED                  [ 36%]
+test_batch_calculator.py::test_invalid_number PASSED                     [ 42%]
+test_batch_calculator.py::test_empty_operand PASSED                      [ 47%]
+test_batch_calculator.py::test_unknown_operation_priority PASSED         [ 52%]
+test_batch_calculator.py::test_invalid_number_priority PASSED            [ 57%]
+test_batch_calculator.py::test_batch_division PASSED                     [ 63%]
+test_batch_calculator.py::test_batch_multiplication PASSED               [ 68%]
+test_calculator.py::test_add PASSED                                      [ 73%]
+test_calculator.py::test_divide PASSED                                   [ 78%]
+test_calculator.py::test_subtract PASSED                                 [ 84%]
+test_calculator.py::test_multiply PASSED                                 [ 89%]
+test_calculator.py::test_divide_uneven PASSED                            [ 94%]
+test_calculator.py::test_circleArea PASSED                               [100%]
+
+============================== 19 passed in 0.10s ==============================
