@@ -2,7 +2,7 @@ name: Calculator CI
 
 on:
   push:
-    branches: [main,coursework]
+    branches: [main,coursework,coursework-smoke]
   pull_request:
     branches: [main]
 
@@ -23,3 +23,7 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Run the tests
         run: bash ./check.sh
+      - name: Build the container image
+        run: docker build -t calculator:ci .
+      - name: Run the container smoke check
+        run: bash ./smoke_check.sh
