@@ -25,7 +25,7 @@ Press Ctrl+C to stop the calculator.
 
 ## Testing the calculator
 
-Python 3 is required.
+Python 3.12 is required.
 
 The testing dependency is pytest, listed in requirements-dev.txt.
 
@@ -35,9 +35,9 @@ source /opt/python-venv/sccm-4910/bin/activate
 
 Run the quality gate:
 
-./check.sh
+bash ./check.sh
 
-Expected result: 5 passed and QUALITY GATE PASSED.
+Expected result: 19 passed and QUALITY GATE PASSED.
 
 Exit status 0 means all tests passed.
 A non-zero exit status means the quality gate failed.
@@ -66,3 +66,55 @@ The original calculator.py and test_calculator.py files have been reused.
 Any current shell scripts and GitHub Actions workflows will be adapted to meet the requirements of the coursework.
 The supplied coursework scaffold, including batch_calculator.py, batch_runner.py and the data folder has been taken from the student pack.
 The EVIDENCE.md template will be used to record development, testing and verification evidence..
+
+## Fresh checkout setup
+
+Python 3.12, Git, Bash and pytest are required to run the
+calculator and its automated tests.
+
+After cloning the repository, open a terminal in the
+calculator repository and create a Python virtual environment:
+
+
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements-dev.txt
+
+
+Alternatively, on the university Linux computers, activate
+the existing SCCM4910 Python environment:
+
+
+source /opt/python-venv/sccm-4910/bin/activate
+
+
+Run the quality gate using:
+
+
+bash ./check.sh
+
+
+The expected result is 19 passed tests and QUALITY GATE PASSED.
+An exit status of 0 means success, while a non zero exit
+status means failure.
+
+
+## Pre-commit hook installation
+
+To install and enable the pre commit hook after cloning
+the repository, run the following commands from the
+repository's root directory:
+
+cp hooks/pre-commit .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+
+The first command copies the tracked hook into Git's local
+hooks directory. The second command gives the hook executable
+permission.
+
+The pre-commit hook automatically runs the quality gate before
+a commit is created. If all tests pass, the commit is allowed.
+If any tests fail, the commit is blocked.
+
+The hook must be installed again after cloning the repository
+because Git does not automatically copy locally installed hooks.

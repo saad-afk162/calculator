@@ -17,15 +17,19 @@ submit the final CI run as a separate PDF or screenshot.
 ## 1. Starting point and Git review
 
 - Starting commit: b9c3648a3ae4f794f3222fdc813cbbd3d909a6db
-- Reused lab files, tests and examples: Record calculator.py, test_calculator.py and any other lab files being reused.
-- Feature branch and PR: Coursework
+- Reused lab files: calculator.py, test_calculator.py,
+  check.sh and .github/workflows/ci.yml. The original
+  calculator functions and tests were retained, while
+  the CI workflow was adapted to run the common check
+  script for the coursework extension.
+- Feature branch and PR: coursework
 Target branch: main
 Pull request: https://github.com/saad-afk162/calculator/pull/8
 Title: Extend calculator with CSV batch processing
 Evidence: evidence/18-pull-request.png
 - Self-review: 
 I reviewed the changed files using GitHub's files changed tab. In there i had checked the batch calculator implementation, additional tests, CI workflow, pre commit hook and 
-documentation which confirmed all 19 tests had passed. There was no issues identified during the self review. Evidence: evidence/19-pull-request-review.
+documentation which confirmed all 19 tests had passed. There was no issues identified during the self review. Evidence: evidence/19-pull-request-review.png
 
 ## 2. Test failure, diagnosis and fix
 
@@ -44,7 +48,7 @@ Before: ff8faeaeab09c9d5c4c221065e1bd46c68b5b7a4
 After: bdb4cc87b4ae987605241e73436c0a690f52eb5c
 
 - Failing/passing local runs: 
-Command: Python3 -m pytest -v
+Command: python3 -m pytest -v
 
 Before: 1 Failed 6 Passed
 Evidence: evidence/local-before.txt
@@ -78,14 +82,25 @@ triggered again and the 7 tests passed which proved that the first test failure 
 
 - Cause and implementation fix:
 The process_calculation was incomplete which led to a NotImplementedError which meant the addition test failed. To fix this issue, i removed unnecessary white space, the function 
-was made to validate the operations and convert the operations into numerical values. Error handling was also implemented to manage unsupported operations, invalid numbers and
+was made to validate the operations and convert the operands into numerical values. Error handling was also implemented to manage unsupported operations, invalid numbers and
 division by zero. After this the function called the arithmetic function and returned the correct result. After the changes were made, all 7 tests passed which meant the 
 original issue had been solved.
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
+- Common check script: 
+Script: check.sh
+Local invocation: bash ./check.sh
+CI invocation: bash ./check.sh
+CI workflow: .github/workflows/ci.yml
+Tracked hook: hooks/pre-commit
+
+- Prerequisites and hook installation: 
+Python version: 3.12.3
+Testing dependency: pytest
+Dependency file: requirements-dev.txt
+Hook installation and setup: See README.md.
+
 - Blocked commit attempt: 
 ### Blocked commit attempt
 
@@ -155,7 +170,9 @@ The pre-committed hook allowed the commit as all 7 tests passed one the calculat
 The quality checks were successful as shown by the exit status of 0. 
 The new commit hash meant that Git created a new commi, which differs from the last blocked attempt where the hash stayed the same.
 
-- Hook limitations and independent CI checks: [your explanation]
+- Hook limitations and independent CI checks:
+The hook provides early feedback by deteting failing tests before a commit is created. Hooks are local and so are not automatically downloaded when a repository is cloned.
+A developer can also bypass or disabled a local hook. CI must independently run the same quality gate to detect failures regardless of whether the local hook was used.
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
