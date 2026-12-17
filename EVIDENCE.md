@@ -191,13 +191,48 @@ commit attempt has no new commit hash; identify its base commit and changes.
     evidence/16-mixed-batch-results.png
     evidence/17-mixed-batch-diagnostics.png
 
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
+- Container build/run commands and image tag: 
+Image tag: calculator-coursework:1.0
+
+Build command:
+docker build -t calculator-coursework:1.0 .
+
+Normal batch command:
+docker run --rm -v "$PWD/data:/data:ro" -v "$PWD/container-output:/output" calculator-coursework:1.0 /data/normal.csv /output/normal-results.csv
+
+Mixed batch command:
+docker run --rm -v "$PWD/data:/data:ro" -v "$PWD/container-output:/output" calculator-coursework:1.0 /data/mixed.csv /output/mixed-results.csv
+
+Container evidence:
+evidence/23-container-build.png
+evidence/24-container-normal.png
+evidence/25-container-mixed.png
+evidence/26-container-verification.png
+evidence/container-normal-results.csv
+evidence/container-mixed-results.csv
+evidence/container-mixed-summary.txt
+evidence/container-mixed-errors.txt
+
+- Input/output transfer: 
+The host data directory is mounted as /data inside the container which allows the calculator to access the input CSV files. The :ro option makes the directory read only which prevents 
+modifications to the original input files. The container-output directory is mounted as /output which allowed the generated CSV files to remain accessible on the host after the
+container is removed.
+
 - Mixed-run interpretation: 
 8 records had been processed with 4 failing and 4 succeeding. Record 2 failed as it tried to divide by 0 for which the calculator correctly returned DIVISION_BY_ZERO. Record 3 
 succeeded by returning 20.0. Records 6 and 7 also succeeded. This demonstrates that invalid calculations do not interrupt the remaining batch processing and 
 all three expected error codes were correctly reported.
-- Python version and Docker environment: [what you used]
+
+The normal container batch successfully processed all six records with no errors. The mixed container batch processed eight records, with four successful calculations and four 
+correctly handled errors. Both the native and container CSV outputs were compared using the diff command, which showed no differences. The mixed CSV comparison returned an exit
+status of 0, confirming that the results were identical.
+
+- Python version and Docker environment:
+Native Python version: 3.12.3
+Container Python version: 3.12.16
+Base image: docker.io/library/python:3.12-slim
+Container engine: Podman 4.9.3 using Docker CLI emulation
+Operating system: Ubuntu 24.04 Linux (amd64)
 
 ## 5. Container checks in CI during development
 

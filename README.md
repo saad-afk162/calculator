@@ -118,3 +118,32 @@ If any tests fail, the commit is blocked.
 
 The hook must be installed again after cloning the repository
 because Git does not automatically copy locally installed hooks.
+
+## Running the calculator in a container
+
+Build the container image:
+
+docker build -t calculator-coursework:1.0 .
+
+Create a folder to store the output files:
+
+mkdir -p container-output
+
+Run the normal batch:
+
+docker run --rm -v "$PWD/data:/data:ro" -v "$PWD/container-output:/output" calculator-coursework:1.0 /data/normal.csv /output/normal-results.csv
+
+Run the mixed batch:
+
+docker run --rm -v "$PWD/data:/data:ro" -v "$PWD/container-output:/output" calculator-coursework:1.0 /data/mixed.csv /output/mixed-results.csv
+
+View the output files:
+
+cat container-output/normal-results.csv
+cat container-output/mixed-results.csv
+
+The container uses Python 3.12 and was tested using Podman 4.9.3 through Docker CLI emulation.
+
+The input directory is read only and the output files are saved in the container output directory. The output files remain accessible after the container is removed.
+
+The normal batch produced 6 successful calculations. The mixed batch produced 4 successful calculations and 4 expected errors. Both container outputs matched the native outputs.
