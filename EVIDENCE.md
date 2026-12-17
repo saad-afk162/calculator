@@ -208,11 +208,17 @@ all three expected error codes were correctly reported.
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: 43991367e85e0198fcaceb63a2178272476f46e8
+- Documented setup and commands tried: README.md, university Python environment, bash ./check.sh and hook installation commands
+- Outcome and any limitations: 	All 19 tests passed in 0.17 seconds. The installed hook also passed all 19 tests in 0.06 seconds. Both returned exit status 0. The university
+ environment was used rather than a newly created virtual environment.
+
+Evidence:
+evidence/21-fresh-checkout-tests.png
+evidence/22-fresh-checkout-hook.png
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
 and the final commit is tagged. Do not create another commit just to insert
 that commit's own hash or CI-run URL into this file.
+
